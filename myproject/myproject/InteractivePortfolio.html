@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Portfolio</title>
+
+  <!-- ===== CSS Styles & Animations ===== -->
+  <style>
+    /* General reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #4CAF50;
+      padding: 1rem;
+      text-align: center;
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      background: #333;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      transition: background 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover {
+      background: #4CAF50;
+      border-radius: 5px;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    section {
+      margin: 20px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    section:hover {
+      transform: scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 20px;
+      background: #333;
+      color: white;
+    }
+
+    /* Demo card */
+    .demo-card {
+      width: 150px;
+      height: 150px;
+      background: coral;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      transition: transform 0.5s ease-in-out, background 0.5s ease-in-out;
+    }
+
+    .demo-card:hover {
+      transform: rotate(10deg) scale(1.1);
+      background: teal;
+    }
+
+    /* Keyframe animations */
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes colorChange {
+      0% { background: coral; }
+      50% { background: gold; }
+      100% { background: lightseagreen; }
+    }
+
+    .spin {
+      animation: spin 2s linear infinite;
+    }
+
+    .bounce {
+      animation: bounce 1s infinite;
+    }
+
+    .colorChange {
+      animation: colorChange 3s infinite alternate;
+    }
+
+    /* Button */
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease-in-out;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>My Interactive Portfolio</h1>
+    <p>Transitions · Animations · JavaScript Logic</p>
+  </header>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <section id="home">
+      <h2>Welcome</h2>
+      <p>Hover or click elements below to see transitions and animations in action.</p>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I am learning web development and experimenting with CSS transitions, keyframes, and JavaScript functions.</p>
+      <div class="demo-card">Hover Me</div>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div id="animatedBox" class="demo-card">Click Animate</div>
+      <button id="spinBtn">Spin</button>
+      <button id="bounceBtn">Bounce</button>
+      <button id="colorBtn">Color Change</button>
+      <button id="resetBtn">Reset</button>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: student@example.com</p>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 My Interactive Portfolio</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Global scope variable
+    let globalMessage = "Hello from global scope!";
+
+    // Function with parameter, scope, and return value
+    function greet(name) {
+      let localMessage = "Hello, " + name;
+      console.log(globalMessage);  // accessible
+      console.log(localMessage);   // accessible
+      return localMessage;
+    }
+
+    // Call the function
+    let greeting = greet("Student");
+    console.log("Returned value:", greeting);
+
+    // DOM references
+    const box = document.getElementById("animatedBox");
+    const spinBtn = document.getElementById("spinBtn");
+    const bounceBtn = document.getElementById("bounceBtn");
+    const colorBtn = document.getElementById("colorBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    // Event listeners to trigger animations
+    spinBtn.addEventListener("click", () => {
+      box.className = "demo-card spin";
+    });
+
+    bounceBtn.addEventListener("click", () => {
+      box.className = "demo-card bounce";
+    });
+
+    colorBtn.addEventListener("click", () => {
+      box.className = "demo-card colorChange";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      box.className = "demo-card";
+    });
+  </script>
+</body>
+</html>

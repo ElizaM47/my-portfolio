@@ -1,0 +1,27 @@
+# My Data Science Project
+
+## Project Description
+This project demonstrates basic data analysis and visualization using the Iris dataset. It includes data cleaning, statistical analysis, and multiple types of visualizations to uncover patterns in the data.
+
+## Objectives
+- Load and inspect a dataset
+- Perform basic data cleaning
+- Conduct statistical analysis
+- Visualize data trends using line charts, bar charts, histograms, scatter plots, and heatmaps
+- Identify interesting patterns and insights
+
+## Tools and Libraries Used
+- Python
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- scikit-learn (for loading the Iris dataset)
+
+## How to Run the Project
+1. Clone the repository:
+```bash
+git clone https://github.com/your-username/my-data-science-project.git
+
+
+
